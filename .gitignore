@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Generated data, logs, proposals and Spark runtime files
+data/
+logs/
+.delta-jars/
+.spark-tmp/
+proposals/*.json
+proposals/*.diff
+proposals/*.md
+!proposals/.gitkeep
+spark-warehouse/
+metastore_db/
+derby.log
+*.bak
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
