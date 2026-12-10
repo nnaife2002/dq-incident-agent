@@ -39,29 +39,29 @@ proposal waits for explicit human approval.
 
 ```mermaid
 flowchart LR
-    subgraph Pipeline
-        B[(bronze_orders\nDelta)]
-        S[(silver_orders\nDelta)]
-        Q[(quarantine_orders\nDelta)]
+    subgraph Pipeline["Pipeline"]
+        B[("bronze_orders<br/>Delta")]
+        S[("silver_orders<br/>Delta")]
+        Q[("quarantine_orders<br/>Delta")]
         B -->|transform| S
         B -->|quarantined rows| Q
     end
-    subgraph Checks
-        C[DQ checks\nnull rate · dup keys\nnegatives · row ratio]
-        R[(dq_results\nDelta)]
+    subgraph Checks["Checks"]
+        C["DQ checks<br/>null rate · dup keys<br/>negatives · row ratio"]
+        R[("dq_results<br/>Delta")]
         S --> C --> R
     end
-    subgraph Agent
-        W[watch latest run]
-        T[tools: profile · sample\nrun_sql (guarded)]
-        D[diagnose cause]
-        P[draft proposal\n.diff + .md]
+    subgraph Agent["Agent"]
+        W["watch latest run"]
+        T["tools: profile · sample<br/>run_sql (guarded)"]
+        D["diagnose cause"]
+        P["draft proposal<br/>.diff + .md"]
         W --> T --> D --> P
     end
     R --> W
-    P -->|human reviews| H{approve?}
-    H -->|yes| A[apply_proposal.py\nwrites transform + audit log]
-    H -->|no| X[proposal stays pending]
+    P -->|human reviews| H{"approve?"}
+    H -->|yes| A["apply_proposal.py<br/>writes transform + audit log"]
+    H -->|no| X["proposal stays pending"]
 ```
 
 ## Demo scenarios
